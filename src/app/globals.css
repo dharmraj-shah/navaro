@@ -1,0 +1,200 @@
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/Fraunces-Regular.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/Fraunces-Italic.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* ── Navaro Brand Colours ── */
+  --color-navy:           #163A5F;
+  --color-accent:         #E76F51;
+  --color-accent-hover:   #C95C3E;
+  --color-body:           #1A1A1A;
+  --color-bg:             #F5F3EE;
+
+  /* ── Legacy ServCo colours (kept so existing components don't break) ── */
+  --color-dark_black:           #1b1d1e;
+  --color-purple_blue:          #4928fd;
+  --color-purple:               #ba81ee;
+  --color-blue:                 #70b5ff;
+  --color-orange:               #ffaf68;
+  --color-green:                #79d45e;
+  --color-pink:                 #f4889a;
+  --color-blue_gradient:        #d9f3fc;
+  --color-yellow_gradient:      #fdf1d3;
+  --color-pale-yellow:          #f6e683;
+  --color-dark_yellow_gradient: #443f32;
+  --color-dark_blue_gradient:   #303d42;
+
+  /* ── Shadows ── */
+  --shadow-header_shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+  --shadow-nav:           0px 2px 16px 0px rgba(0, 0, 0, 0.08);
+  --shadow-card:          0px 4px 24px 0px rgba(0, 0, 0, 0.08);
+
+  /* ── Breakpoints ── */
+  --breakpoint-Xsm: 425px;
+  --breakpoint-sm:  576px;
+  --breakpoint-md:  768px;
+  --breakpoint-lg:  992px;
+  --breakpoint-xl:  1024px;
+  --breakpoint-xxl: 1280px;
+  --breakpoint-2xl: 1440px;
+
+  /* ── Spacing ── */
+  --spacing-25:     25rem;
+  --spacing-32:     32rem;
+  --spacing-38:     38rem;
+  --spacing-48:     48rem;
+  --spacing-50:     50rem;
+  --spacing-3_75:   3.75rem;
+  --spacing-6_5:    6.5rem;
+  --spacing-18_75:  18.75rem;
+  --spacing-31_25:  31.25rem;
+
+  /* ── Accordion animations (ShadCN) ── */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up:   accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to   { height: var(--radix-accordion-content-height); }
+  }
+
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to   { height: 0; }
+  }
+}
+
+/* ── Tailwind v4 border compatibility ── */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+/* ── Utilities ── */
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility container {
+  @apply w-full max-w-[82.8rem] my-0 mx-auto py-0 sm:px-7 px-5;
+}
+
+/* ── Global base styles ── */
+@layer utilities {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+    background-color: #F5F3EE;
+    color: #1A1A1A;
+  }
+
+  body {
+  }
+
+  * {
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ── Font utility classes ── */
+@layer utilities {
+  .font-heading {
+    font-family: 'Fraunces', serif;
+  }
+
+  /* Kept so any leftover ServCo components don't break */
+  .instrument-font {
+    font-family: 'Fraunces', serif;
+  }
+
+  .hero-mask {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      white 20%,
+      white 80%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      white 20%,
+      white 80%,
+      transparent
+    );
+  }
+}
+
+/* ── Typography scale ── */
+@layer components {
+  body {
+    @apply text-base font-normal;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    @apply 2xl:text-9xl 2xl:leading-[156px] md:text-7xl text-5xl font-semibold text-dark_black;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    @apply text-4xl md:text-5xl font-semibold text-dark_black;
+  }
+
+  h3 {
+    font-family: 'Fraunces', serif;
+    @apply text-3xl md:text-4xl font-semibold text-dark_black;
+  }
+
+  h4 {
+    font-family: 'Fraunces', serif;
+    @apply text-2xl font-semibold text-dark_black;
+  }
+
+  h5 {
+    @apply text-xl font-medium;
+  }
+
+  h6 {
+    @apply text-lg lg:text-xl font-medium;
+  }
+
+  p {
+    @apply text-base font-normal text-dark_black;
+  }
+}
