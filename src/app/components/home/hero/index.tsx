@@ -34,17 +34,24 @@ const HeroSection = () => {
     window.scrollTo(0, 0)
     document.documentElement.style.scrollBehavior = ''
 
-    const video = videoRef.current
-    if (video) {
-      video.load()
-      video.play().catch(() => {})
-    }
+    // Wait for preloader to finish (2200ms display + 600ms fade + small buffer)
+    const preloaderDuration = 2200
 
-    const timer = setTimeout(() => setContentVisible(true), 300)
+    const videoTimer = setTimeout(() => {
+      const video = videoRef.current
+      if (video) {
+        video.load()
+        video.play().catch(() => {})
+      }
+    }, preloaderDuration)
+
+    const contentTimer = setTimeout(() => setContentVisible(true), preloaderDuration + 200)
+
     resetAutoPlay()
 
     return () => {
-      clearTimeout(timer)
+      clearTimeout(videoTimer)
+      clearTimeout(contentTimer)
       if (autoPlayRef.current) clearInterval(autoPlayRef.current)
     }
   }, [resetAutoPlay])
@@ -60,17 +67,22 @@ const HeroSection = () => {
   return (
     <section className='relative w-full h-screen min-h-[700px] overflow-hidden'>
 
-      {/* ── Fallback ── */}
+      {/* ── Fallback bg ── */}
       <div className='absolute inset-0 bg-[#0d2235]' />
 
-      {/* ── Video ── */}
+      {/* ── Poster image — shows while video waits ── */}
+      <div
+        className='absolute inset-0 bg-cover bg-center'
+        style={{ backgroundImage: `url('/images/trips/bali/bali-1.webp')` }}
+      />
+
+      {/* ── Video — starts after preloader ── */}
       <video
         ref={videoRef}
-        autoPlay
         muted
         loop
         playsInline
-        preload='auto'
+        preload='none'
         onCanPlay={() => setIsLoaded(true)}
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
           isLoaded ? 'opacity-100' : 'opacity-0'
@@ -83,7 +95,7 @@ const HeroSection = () => {
       <div className='absolute inset-0 bg-gradient-to-b from-black/55 via-black/20 to-black/75' />
       <div className='absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent' />
 
-      {/* ── Bottom vignette to blend cards naturally ── */}
+      {/* ── Bottom vignette ── */}
       <div className='absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-black/60 to-transparent pointer-events-none' />
 
       {/* ── Full height layout ── */}
@@ -224,8 +236,6 @@ const HeroSection = () => {
 
               {/* ── Trip Cards — Desktop only ── */}
               <div className='hidden lg:flex flex-col gap-3 w-[400px] flex-shrink-0 pr-2'>
-
-                {/* Cards */}
                 <div className='flex gap-3'>
                   {visibleDestinations.map((dest, index) => (
                     <Link
@@ -233,7 +243,6 @@ const HeroSection = () => {
                       href={`/destinations/${dest.slug}`}
                       className='group flex-1 rounded-2xl overflow-hidden bg-black/30 backdrop-blur-md border border-white/10 hover:border-white/25 transition-all duration-300'
                     >
-                      {/* Image */}
                       <div className='relative h-28 w-full overflow-hidden'>
                         <Image
                           src={dest.image}
@@ -244,14 +253,10 @@ const HeroSection = () => {
                           unoptimized
                         />
                         <div className='absolute inset-0 bg-gradient-to-t from-black/50 to-transparent' />
-
-                        {/* Price badge */}
                         <div className='absolute top-2 right-2 bg-black/50 backdrop-blur-sm border border-white/10 rounded-full px-2.5 py-0.5'>
                           <span className='text-white text-xs font-medium'>{dest.price}</span>
                         </div>
                       </div>
-
-                      {/* Card info */}
                       <div className='p-3 flex items-center justify-between'>
                         <div>
                           <p className='text-white text-sm font-semibold'>{dest.name}</p>
@@ -267,7 +272,6 @@ const HeroSection = () => {
                   ))}
                 </div>
 
-                {/* Controls */}
                 <div className='flex items-center justify-between px-1'>
                   <div className='flex gap-1.5 items-center'>
                     {destinations.map((_, i) => (
@@ -304,15 +308,15 @@ const HeroSection = () => {
                     </button>
                   </div>
                 </div>
-
               </div>
+
             </div>
           </div>
         </div>
 
       </div>
 
-      {/* ── Scroll Indicator — absolute bottom center ── */}
+      {/* ── Scroll Indicator ── */}
       <div
         className={`absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden lg:flex flex-col items-center gap-1.5 transition-all duration-700 ${
           contentVisible ? 'opacity-100' : 'opacity-0'
@@ -328,10 +332,10 @@ const HeroSection = () => {
           className='text-xs tracking-[0.2em]'
         />
         <div className='w-px h-6 bg-gradient-to-b from-white/80 to-transparent animate-pulse' />
-      </div>  
+      </div>
 
     </section>
   )
 }
 
-export default HeroSection  
+export default HeroSection

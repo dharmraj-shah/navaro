@@ -2,15 +2,15 @@
 
 const row1Testimonials = [
   { text: 'The Bali trip was everything I hoped for. Meeting like-minded solo travellers made it completely unforgettable. Already planning my next Navaro trip.', name: 'Sarah Mitchell', role: 'Bali Trip, 2024' },
-  { text: 'Navaro handled every single detail. I just showed up and had the best two weeks of my life. The group size was perfect — intimate enough to make real friends.', name: 'James Kowalski', role: 'Tokyo Trip, 2024' },
+  { text: 'Navaro handled every single detail. I just showed up and had the best two weeks of my life. The group size was perfect intimate enough to make real friends.', name: 'James Kowalski', role: 'Tokyo Trip, 2024' },
   { text: "I was nervous about travelling solo for the first time. Navaro made it the easiest, most rewarding decision I've ever made. The sunsets in Santorini were unreal.", name: 'Emma Rodriguez', role: 'Santorini Trip, 2024' },
   { text: 'From the moment I enquired, the team was incredibly helpful. Every aspect of the trip was thoughtfully arranged. I felt looked after the entire time.', name: 'Olivia Bennett', role: 'Kyoto Trip, 2024' },
-  { text: "I've travelled solo before but never like this. The curated itinerary meant I saw the real Lisbon — not just tourist traps. Absolutely brilliant.", name: 'Callum Fraser', role: 'Lisbon Trip, 2024' },
+  { text: "I've travelled solo before but never like this. The curated itinerary meant I saw the real Lisbon not just tourist traps. Absolutely brilliant.", name: 'Callum Fraser', role: 'Lisbon Trip, 2024' },
 ]
 
 const row2Testimonials = [
   { text: 'The attention to detail is extraordinary. From the hotel to the desert safari, everything was perfectly curated. Worth every penny and then some.', name: 'Marcus Chen', role: 'Dubai Trip, 2023' },
-  { text: "As a solo female traveller, I felt completely safe and supported throughout. The Navaro community is genuinely special — I've made lifelong friends.", name: 'Priya Sharma', role: 'Morocco Trip, 2024' },
+  { text: "As a solo female traveller, I felt completely safe and supported throughout. The Navaro community is genuinely special I've made lifelong friends.", name: 'Priya Sharma', role: 'Morocco Trip, 2024' },
   { text: 'Morocco blew my mind. The itinerary hit every highlight while still feeling authentic. Our group felt like a family by day three. Cannot recommend enough.', name: 'Tom Whitfield', role: 'Morocco Trip, 2023' },
   { text: 'I expected a standard group tour. What I got was a carefully crafted experience that felt completely personal. Navaro genuinely cares about the traveller.', name: 'Zara Okonkwo', role: 'Ibiza Trip, 2024' },
   { text: "Kyoto in autumn was a dream. Every temple, every meal, every moment was perfectly timed. I came home a different person. Already booked next year's trip.", name: 'David Park', role: 'Kyoto Trip, 2024' },

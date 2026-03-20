@@ -56,7 +56,7 @@ export default function BlogPage() {
             style={{ transitionDelay: '250ms' }}
           >
             <p className='text-white/50 text-base max-w-lg leading-relaxed'>
-              Everything we know about solo travel, group dynamics, packing and the destinations we run — written by the people who actually do it.
+              Everything we know about solo travel, group dynamics, packing and the destinations we run written by the people who actually do it.
             </p>
           </div>
         </div>

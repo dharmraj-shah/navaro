@@ -26,10 +26,10 @@ export default function AboutPage() {
 
   const aboutFaqs = [
     { q: 'How does booking and payment work?', a: 'Submit an enquiry and we\'ll contact you within 24 hours. A 30% deposit secures your spot, with the balance due 60 days before departure.' },
-    { q: 'What is your cancellation policy?', a: 'Full refund for cancellations 60+ days out. 50% credit between 30–60 days. Within 30 days, we recommend travel insurance as deposits become non-refundable.' },
-    { q: 'How do you select hotels and accommodation?', a: 'Every property is personally vetted — boutique hotels, ryokans, riads and villas. No generic chain hotels. Each stay is chosen to add to the experience, not just provide a bed.' },
+    { q: 'What is your cancellation policy?', a: 'Full refund for cancellations 60+ days out. 50% credit between 30-60 days. Within 30 days, we recommend travel insurance as deposits become non-refundable.' },
+    { q: 'How do you select hotels and accommodation?', a: 'Every property is personally vetted boutique hotels, ryokans, riads and villas. No generic chain hotels. Each stay is chosen to add to the experience, not just provide a bed.' },
     { q: 'Do you have partnerships with local vendors?', a: 'Yes. We work with a curated network of hotels, restaurants, drivers and experience providers. All are vetted before each trip and reviewed after every departure.' },
-    { q: 'How do you keep groups small?', a: 'Every departure is hard-capped at 25 travellers — no exceptions. Small groups mean better access, more flexibility and a fundamentally better experience.' },
+    { q: 'How do you keep groups small?', a: 'Every departure is hard-capped at 25 travellers no exceptions. Small groups mean better access, more flexibility and a fundamentally better experience.' },
     { q: 'Are these trips good for first-time solo travellers?', a: 'Absolutely. Many of our travellers are on their first solo trip. A dedicated coordinator is with the group throughout and we handle every logistical detail.' },
   ]
 
@@ -105,7 +105,7 @@ export default function AboutPage() {
               </h2>
 
               <p className='text-[#1A1A1A]/60 text-base leading-relaxed mb-10 max-w-md'>
-                Every Navaro trip is built on one principle — small groups, real destinations, zero compromise. We obsessively curate every detail, every hotel, every experience so that all you have to do is show up. No stress. No logistics. Just the kind of travel that changes you.
+                Every Navaro trip is built on one principle small groups, real destinations, zero compromise. We obsessively curate every detail, every hotel, every experience so that all you have to do is show up. No stress. No logistics. Just the kind of travel that changes you.
               </p>
 
               {/* Fix 3: Stats — consistent font size, accent underline for visual weight */}
@@ -206,14 +206,14 @@ export default function AboutPage() {
               <div className={`mb-8 transition-all duration-700 ease-out delay-300 ${storyInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
                 <h3 className='font-heading text-[#163A5F] text-2xl font-semibold mb-3'>Foundation</h3>
                 <p className='text-[#1A1A1A]/65 text-sm leading-relaxed'>
-                  Navaro was built out of frustration with ordinary group travel — overcrowded buses, generic itineraries, and the feeling of being a tourist rather than a traveller. We set out to do it differently. Small groups. Real destinations. Genuine experiences. The kind of trip that changes how you see the world and yourself.
+                  Navaro was built out of frustration with ordinary group travel overcrowded buses, generic itineraries, and the feeling of being a tourist rather than a traveller. We set out to do it differently. Small groups. Real destinations. Genuine experiences. The kind of trip that changes how you see the world and yourself.
                 </p>
               </div>
               <div className='border-t border-gray-200 mb-8' />
               <div className={`transition-all duration-700 ease-out delay-500 ${storyInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
                 <h3 className='font-heading text-[#163A5F] text-2xl font-semibold mb-3'>Future Goals</h3>
                 <p className='text-[#1A1A1A]/65 text-sm leading-relaxed'>
-                  We're expanding our destination roster with intention — not quantity. Every new destination goes through the same rigorous curation process. Our goal is to build a community of high-performance solo travellers who believe that how you spend your time off matters as much as how you spend your time on. More destinations. Same obsessive standard.
+                  We're expanding our destination roster with intention not quantity. Every new destination goes through the same rigorous curation process. Our goal is to build a community of high-performance solo travellers who believe that how you spend your time off matters as much as how you spend your time on. More destinations. Same obsessive standard.
                 </p>
               </div>
             </div>

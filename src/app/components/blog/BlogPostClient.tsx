@@ -184,7 +184,7 @@ export default function BlogPostClient({ post, related }: { post: BlogPost; rela
                     Ready to experience it yourself?
                   </h3>
                   <p className='text-white/50 text-sm leading-relaxed mb-5'>
-                    We'll get back to you within 24 hours — no commitment required.
+                    We'll get back to you within 24 hours no commitment required.
                   </p>
                   <Link
                     href='/contact'

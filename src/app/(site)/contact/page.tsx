@@ -266,7 +266,7 @@ export default function ContactPage() {
               >
                 <p className='text-xs font-semibold text-[#1A1A1A]/40 uppercase tracking-wider mb-3'>Explore Destinations</p>
                 <p className='text-[#1A1A1A]/55 text-sm leading-relaxed mb-5'>
-                  Browse all 8 of our curated destinations — from Bali to Kyoto, Santorini to Morocco.
+                  Browse all 8 of our curated destinations from Bali to Kyoto, Santorini to Morocco.
                 </p>
                 <a
                   href='/destinations'

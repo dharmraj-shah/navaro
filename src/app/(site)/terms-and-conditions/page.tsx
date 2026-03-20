@@ -121,7 +121,7 @@ export default function TermsPage() {
                       </li>
                     ))}
                   </ul>
-                  <p className='text-[#1A1A1A]/65 text-sm leading-relaxed'>All prices are quoted in USD and are per person based on shared accommodation. Single supplements may apply — please enquire at the time of booking.</p>
+                  <p className='text-[#1A1A1A]/65 text-sm leading-relaxed'>All prices are quoted in USD and are per person based on shared accommodation. Single supplements may apply please enquire at the time of booking.</p>
                 </div>
 
                 <div className='border-t border-gray-200' />
@@ -132,8 +132,8 @@ export default function TermsPage() {
                   <ul className='flex flex-col gap-2 mb-4'>
                     {[
                       'More than 60 days before departure: full refund minus the deposit',
-                      '30–60 days before departure: 50% credit toward a future Navaro trip',
-                      'Less than 30 days before departure: no refund — we strongly recommend travel insurance',
+                      '30-60 days before departure: 50% credit toward a future Navaro trip',
+                      'Less than 30 days before departure: no refund we strongly recommend travel insurance',
                     ].map((item, i) => (
                       <li key={i} className='flex items-start gap-3 text-sm text-[#1A1A1A]/65'>
                         <span className='text-[#E76F51] mt-0.5 flex-shrink-0'>✦</span>

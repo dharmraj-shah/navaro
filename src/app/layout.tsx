@@ -5,6 +5,7 @@ import Footer from './components/layout/footer/Footer'
 import ScrollToTop from './components/scroll-to-top'
 import BookingPanel from './components/common/BookingPanel'
 import { EnquiryModalProvider } from './context/EnquiryModalContext'
+import AppShell from './components/preloader/AppShell'
 
 export const metadata: Metadata = {
   title: {
@@ -23,11 +24,13 @@ export default function RootLayout({
     <html lang='en' style={{ scrollBehavior: 'auto' }}>
       <body>
         <EnquiryModalProvider>
-          <Header />
-          {children}
-          <Footer />
-          <ScrollToTop />
-          <BookingPanel />
+          <AppShell>
+            <Header />
+            {children}
+            <Footer />
+            <ScrollToTop />
+            <BookingPanel />
+          </AppShell>
         </EnquiryModalProvider>
       </body>
     </html>

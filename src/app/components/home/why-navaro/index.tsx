@@ -61,10 +61,10 @@ export default function WhyNavaro() {
             <div className='w-24 h-[3px] rounded-full bg-gradient-to-r from-[#E76F51] to-[#E76F51]/20 mb-6' />
 
             <p className='text-[#1A1A1A]/65 text-sm leading-relaxed mb-4'>
-              Navaro was built for one kind of traveller — the solo explorer who refuses to compromise. Every trip we offer is obsessively curated, intentionally small, and designed to feel anything but ordinary.
+              Navaro was built for one kind of traveller the solo explorer who refuses to compromise. Every trip we offer is obsessively curated, intentionally small, and designed to feel anything but ordinary.
             </p>
             <p className='text-[#1A1A1A]/65 text-sm leading-relaxed mb-4'>
-              We don't offer hundreds of trips. We offer the right ones. Each destination has been personally scouted and refined to meet one standard — extraordinary. Two departures per year, max 25 per group.
+              We don't offer hundreds of trips. We offer the right ones. Each destination has been personally scouted and refined to meet one standard extraordinary. Two departures per year, max 25 per group.
             </p>
             <p className='text-[#1A1A1A]/65 text-sm leading-relaxed mb-8'>
               From the moment you enquire to the moment you land back home, we handle every detail. Your only job is to show up and experience it.

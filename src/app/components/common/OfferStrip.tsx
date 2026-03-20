@@ -12,7 +12,7 @@ const OfferStrip = () => {
             <p className='text-white/90 text-sm font-medium text-center'>
               Early Bird: Get{' '}
               <span className='text-[#E76F51] font-semibold'>5% off</span>
-              {' '}when you pay in advance —{' '}
+              {' '}when you pay in advance{' '}
               <span className='text-white/70'>Limited spots available</span>
             </p>
           </div>
