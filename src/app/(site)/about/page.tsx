@@ -44,7 +44,7 @@ export default function AboutPage() {
       {/* ── Hero ── */}
       <section className='relative w-full h-[65vh] min-h-[480px] overflow-hidden'>
         <Image
-          src='https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1600&q=80'
+          src='/images/about/about-hero.webp'
           alt='About Navaro'
           fill
           className='object-cover'
@@ -137,7 +137,7 @@ export default function AboutPage() {
                 {/* Large image left — full height */}
                 <div className='relative rounded-3xl overflow-hidden shadow-xl shadow-[#163A5F]/10 h-full'>
                   <Image
-                    src='https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=800&q=80'
+                    src='/images/about/about-brief-1.webp'
                     alt='Navaro travellers'
                     fill
                     className='object-cover hover:scale-105 transition-transform duration-700'
@@ -148,17 +148,18 @@ export default function AboutPage() {
                 <div className='flex flex-col gap-4 h-full'>
                   <div className='relative rounded-3xl overflow-hidden shadow-xl shadow-[#163A5F]/10 flex-1'>
                     <Image
-                      src='https://images.unsplash.com/photo-1518684079-3c830dcef090?w=800&q=80'
-                      alt='Dubai skyline'
+                      src='/images/about/about-brief-2.webp'
+                      alt='Navaro travellers in adventure sports'
                       fill
-                      className='object-cover hover:scale-105 transition-transform duration-700'
+                      className='object-cover hover:sc
+                      ale-105 transition-transform duration-700'
                       unoptimized
                     />
                   </div>
                   <div className='relative rounded-3xl overflow-hidden shadow-xl shadow-[#163A5F]/10 flex-1'>
                     <Image
-                      src='https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=800&q=80'
-                      alt='Santorini'
+                      src='/images/about/about-brief-3.webp'
+                      alt='Travellers taking photo'
                       fill
                       className='object-cover hover:scale-105 transition-transform duration-700'
                       unoptimized
@@ -193,8 +194,8 @@ export default function AboutPage() {
           <div className='flex flex-col lg:flex-row items-start gap-10 lg:gap-16'>
             <div className={`relative w-full lg:w-1/2 rounded-3xl overflow-hidden flex-shrink-0 transition-all duration-700 ease-out ${storyInView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`} style={{ height: '440px' }}>
               <Image
-                src='https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=800&q=80'
-                alt='Navaro journey'
+                src='/images/about/goal.webp'
+                alt='Navaro Group Photo'
                 fill
                 className='object-cover'
                 unoptimized

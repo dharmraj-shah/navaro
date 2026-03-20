@@ -29,7 +29,6 @@ export default function CTABanner() {
         unoptimized
       />
       <div className='absolute inset-0' style={{ background: 'rgba(10,20,35,0.55)' }} />
-      <div className='absolute top-0 left-0 right-0 h-40 pointer-events-none z-10' style={{ background: 'linear-gradient(to bottom, #F5F3EE 0%, transparent 100%)' }} />
       <div className='absolute bottom-0 left-0 right-0 h-40 pointer-events-none z-10' style={{ background: 'linear-gradient(to top, #163A5F 0%, transparent 100%)' }} />
 
       <div ref={contentRef} className='relative z-20 flex flex-col items-center text-center px-4'>

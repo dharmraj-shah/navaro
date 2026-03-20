@@ -23,7 +23,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Trip Diaries',
     date: 'March 10, 2026',
     readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80',
+    image: '/images/blogs/bali.webp',
     content: [
       { type: 'paragraph', text: `There's a particular kind of quiet that only exists just after landing in Bali. The warm air hits you the moment the aircraft door opens, and something shifts. This is what our March 2026 departure felt like — and we want to walk you through every single day of it, honestly.` },
       { type: 'heading', text: 'Day 1 — Arrival & Welcome Dinner' },
@@ -54,7 +54,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Travel Tips',
     date: 'February 24, 2026',
     readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1200&q=80',
+    image: '/images/blogs/traveler.webp',
     content: [
       { type: 'paragraph', text: `Solo travel has been romanticised to the point of mythology. The reality is messier, harder, and ultimately far more rewarding than the curated highlight reels suggest. Here are ten things that most people only learn the hard way.` },
       { type: 'heading', text: '1. The first 48 hours are the hardest' },
@@ -93,7 +93,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Travel Tips',
     date: 'February 5, 2026',
     readTime: '5 min read',
-    image: 'https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=1200&q=80',
+    image: '/images/blogs/travel-group.webp',
     content: [
       { type: 'paragraph', text: `Group travel has a reputation problem. For every person who swears by it, there's someone who did it once and never again. The difference almost always comes down to one thing: group size. Everything else flows from there.` },
       { type: 'heading', text: 'The group size problem' },
@@ -123,7 +123,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Travel Tips',
     date: 'January 18, 2026',
     readTime: '5 min read',
-    image: 'https://images.unsplash.com/photo-1553531889-65d9c41c2571?w=1200&q=80',
+    image: '/images/blogs/packing.webp',
     content: [
       { type: 'paragraph', text: `The number one thing our most experienced travellers have in common is not a particular destination or a travel style. It's a carry-on bag. Every one of them, without exception, has learned to travel with less — and every one of them says it changed how they travel.` },
       { type: 'heading', text: 'Why carry-on only matters' },
@@ -159,7 +159,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Our Philosophy',
     date: 'January 3, 2026',
     readTime: '4 min read',
-    image: 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=1200&q=80',
+    image: '/images/blogs/small-group.webp',
     content: [
       { type: 'paragraph', text: `When we started Navaro, the cap of 25 travellers per departure was not a marketing decision. It was a conviction. We had both travelled on large group tours and watched, repeatedly, as the experience degraded in direct proportion to the number of people on the bus.` },
       { type: 'heading', text: 'Access that large groups simply cannot have' },
@@ -188,7 +188,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Travel Tips',
     date: 'December 12, 2025',
     readTime: '7 min read',
-    image: 'https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1200&q=80',
+    image: '/images/blogs/travel.webp',
     content: [
       { type: 'paragraph', text: `The gap between thinking about solo travel and actually doing it is almost entirely psychological. The logistics are simpler than you think. The risks are smaller than they feel. The rewards are larger than you can anticipate. This guide exists to close that gap.` },
       { type: 'heading', text: 'Before you book anything' },
@@ -214,7 +214,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Destinations',
     date: 'November 28, 2025',
     readTime: '5 min read',
-    image: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?w=1200&q=80',
+    image: '/images/blogs/kyoto.webp',
     content: [
       { type: 'paragraph', text: `Japan has many seasons worth experiencing. Autumn — specifically late October through mid-November in Kyoto — is not one of the options. It is the answer. The combination of koyo (autumn foliage), fewer tourists than spring's cherry blossom season, and Kyoto's extraordinary concentration of temples and gardens makes it one of the genuinely unmissable travel experiences on earth.` },
       { type: 'heading', text: 'The foliage window' },
@@ -239,7 +239,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Travel Tips',
     date: 'November 10, 2025',
     readTime: '4 min read',
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80',
+    image: '/images/blogs/solo-traveler.webp',
     content: [
       { type: 'paragraph', text: `Solo travel carries more myths per square kilometre than almost any other lifestyle choice. Most of them are either outdated, exaggerated, or simply wrong. Here are the seven we hear most often — and why none of them should stop you.` },
       { type: 'heading', text: `Myth 1: It's too dangerous` },
@@ -265,7 +265,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Destinations',
     date: 'October 20, 2025',
     readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1569383746724-6f1b882b8f46?w=1200&q=80',
+    image: '/images/blogs/morocco.webp',
     content: [
       { type: 'paragraph', text: `Morocco gets described in travel writing as overwhelming, chaotic, intense. All of those things are true, and none of them are reasons not to go. They are, in fact, precisely why you should. Morocco is one of the few destinations left that still feels genuinely different from everywhere else.` },
       { type: 'heading', text: 'The medinas' },
@@ -291,7 +291,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Our Philosophy',
     date: 'October 5, 2025',
     readTime: '4 min read',
-    image: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=80',
+    image: '/images/blogs/navaro-how.webp',
     content: [
       { type: 'paragraph', text: `The most common question we get after someone travels with us is: when are you going to add a new destination? The answer is almost always: we don't know yet, and we won't add it until we do know. Here's what that means in practice.` },
       { type: 'heading', text: 'The scouting process' },

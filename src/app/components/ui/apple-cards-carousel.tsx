@@ -13,7 +13,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 
 interface CarouselProps {
-  items: JSX.Element[];
+  items: React.ReactElement[];
   initialScroll?: number;
 }
 

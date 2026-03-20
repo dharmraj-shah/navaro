@@ -4,11 +4,11 @@ import { Carousel, Card } from '@/app/components/ui/apple-cards-carousel'
 import NavButton from '@/app/components/common/NavButton'
 
 const featuredTrips = [
-  { category: 'Indonesia', title: 'Bali', description: 'Lush rice terraces, ancient temples and vibrant beach culture await the solo explorer.', src: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80', href: '/destinations/bali', price: 'From $2,200' },
-  { category: 'Japan', title: 'Tokyo', description: 'A dazzling collision of ultramodern and traditional, from neon-lit skyscrapers to historic temples.', src: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80', href: '/destinations/tokyo', price: 'From $2,800' },
-  { category: 'Spain', title: 'Ibiza', description: 'Beyond the parties lies a stunning island of hidden coves, whitewashed villages and crystal waters.', src: 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=800&q=80', href: '/destinations/ibiza', price: 'From $2,500' },
-  { category: 'UAE', title: 'Dubai', description: 'Futuristic skylines, golden deserts and world-class experiences in the city of superlatives.', src: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80', href: '/destinations/dubai', price: 'From $3,200' },
-  { category: 'Greece', title: 'Santorini', description: 'Iconic white-washed architecture, volcanic beaches and breathtaking sunsets over the Aegean Sea.', src: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=800&q=80', href: '/destinations/santorini', price: 'From $2,900' },
+  { category: 'Indonesia', title: 'Bali', description: 'Lush rice terraces, ancient temples and vibrant beach culture await the solo explorer.', src: 'images/featured-trips/bali.webp', href: '/destinations/bali', price: 'From $2,200' },
+  { category: 'Japan', title: 'Tokyo', description: 'A dazzling collision of ultramodern and traditional, from neon-lit skyscrapers to historic temples.', src: 'images/featured-trips/tokyo.webp', href: '/destinations/tokyo', price: 'From $2,800' },
+  { category: 'Spain', title: 'Ibiza', description: 'Beyond the parties lies a stunning island of hidden coves, whitewashed villages and crystal waters.', src: 'images/featured-trips/ibiza.webp', href: '/destinations/ibiza', price: 'From $2,500' },
+  { category: 'UAE', title: 'Dubai', description: 'Futuristic skylines, golden deserts and world-class experiences in the city of superlatives.', src: 'images/featured-trips/dubai.webp', href: '/destinations/dubai', price: 'From $3,200' },
+  { category: 'Greece', title: 'Santorini', description: 'Iconic white-washed architecture, volcanic beaches and breathtaking sunsets over the Aegean Sea.', src: 'images/featured-trips/santorini.webp', href: '/destinations/santorini', price: 'From $2,900' },
 ]
 
 const FeaturedTrips = () => {
