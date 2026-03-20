@@ -11,7 +11,7 @@ const HeroSection = () => {
   const videoRef = useRef<HTMLVideoElement>(null)
   const { openModal } = useEnquiryModal()
   const [isLoaded, setIsLoaded] = useState(false)
-  const [contentVisible, setContentVisible] = useState(false)
+  const [videoCanPlay, setVideoCanPlay] = useState(false)
   const [currentSlide, setCurrentSlide] = useState(0)
   const autoPlayRef = useRef<NodeJS.Timeout | null>(null)
   const totalSlides = destinations.length
@@ -34,27 +34,40 @@ const HeroSection = () => {
     window.scrollTo(0, 0)
     document.documentElement.style.scrollBehavior = ''
 
-    // Wait for preloader to finish (2200ms display + 600ms fade + small buffer)
-    const preloaderDuration = 2200
+    // Load video in background but DON'T play yet
+    const video = videoRef.current
+    if (video) {
+      video.load()
+    }
 
-    const videoTimer = setTimeout(() => {
-      const video = videoRef.current
-      if (video) {
-        video.load()
-        video.play().catch(() => {})
+    // Register callback — preloader calls this when it exits
+    ;(window as any).__heroStartVideo = () => {
+      const v = videoRef.current
+      if (v) {
+        v.play().catch(() => {})
       }
-    }, preloaderDuration)
-
-    const contentTimer = setTimeout(() => setContentVisible(true), preloaderDuration + 200)
+    }
 
     resetAutoPlay()
 
     return () => {
-      clearTimeout(videoTimer)
-      clearTimeout(contentTimer)
       if (autoPlayRef.current) clearInterval(autoPlayRef.current)
+      delete (window as any).__heroStartVideo
     }
   }, [resetAutoPlay])
+
+  const handleCanPlay = () => {
+    setVideoCanPlay(true)
+    // Signal preloader that video is buffered and ready
+    if (typeof (window as any).__preloaderVideoReady === 'function') {
+      ;(window as any).__preloaderVideoReady()
+    }
+  }
+
+  const handlePlay = () => {
+    // Video is actually playing now — trigger all animations
+    setIsLoaded(true)
+  }
 
   const handlePrev = () => { prevSlide(); resetAutoPlay() }
   const handleNext = () => { nextSlide(); resetAutoPlay() }
@@ -70,20 +83,21 @@ const HeroSection = () => {
       {/* ── Fallback bg ── */}
       <div className='absolute inset-0 bg-[#0d2235]' />
 
-      {/* ── Poster image — shows while video waits ── */}
-{/*       <div
+      {/* ── Poster image ── */}
+{/*   <div
         className='absolute inset-0 bg-cover bg-center'
         style={{ backgroundImage: `url('/images/trips/bali/bali-1.webp')` }}
       />
 */}
-      {/* ── Video — starts after preloader ── */}
+      {/* ── Video ── */}
       <video
         ref={videoRef}
         muted
         loop
         playsInline
-        preload='none'
-        onCanPlay={() => setIsLoaded(true)}
+        preload='auto'
+        onCanPlay={handleCanPlay}
+        onPlay={handlePlay}
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
           isLoaded ? 'opacity-100' : 'opacity-0'
         }`}
@@ -94,21 +108,18 @@ const HeroSection = () => {
       {/* ── Gradient Overlays ── */}
       <div className='absolute inset-0 bg-gradient-to-b from-black/55 via-black/20 to-black/75' />
       <div className='absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent' />
-
-      {/* ── Bottom vignette ── */}
       <div className='absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-black/60 to-transparent pointer-events-none' />
 
       {/* ── Full height layout ── */}
       <div className='relative z-10 h-full flex flex-col justify-between pt-28 pb-10'>
 
-        {/* ── Center — Tag + Headline + Subheading + CTAs ── */}
         <div className='flex-1 flex items-center justify-center px-4'>
           <div className='text-center max-w-3xl w-full'>
 
             {/* Tag */}
             <div
               className={`flex items-center justify-center gap-3 mb-6 transition-all duration-700 ease-out ${
-                contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
               }`}
               style={{ transitionDelay: '0ms' }}
             >
@@ -122,7 +133,7 @@ const HeroSection = () => {
             {/* Headline */}
             <div
               className={`transition-all duration-700 ease-out ${
-                contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
               }`}
               style={{ transitionDelay: '150ms' }}
             >
@@ -136,7 +147,7 @@ const HeroSection = () => {
             {/* Subheading */}
             <div
               className={`transition-all duration-700 ease-out ${
-                contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
               }`}
               style={{ transitionDelay: '250ms' }}
             >
@@ -148,7 +159,7 @@ const HeroSection = () => {
             {/* CTAs */}
             <div
               className={`flex flex-wrap items-center justify-center gap-4 transition-all duration-700 ease-out ${
-                contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
               }`}
               style={{ transitionDelay: '350ms' }}
             >
@@ -180,17 +191,17 @@ const HeroSection = () => {
           </div>
         </div>
 
-        {/* ── Bottom Row — Stats left, Cards right ── */}
+        {/* ── Bottom Row ── */}
         <div
           className={`transition-all duration-700 ease-out ${
-            contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
           style={{ transitionDelay: '500ms' }}
         >
           <div className='container'>
             <div className='flex items-end justify-between gap-8'>
 
-              {/* ── Stats — Desktop ── */}
+              {/* Stats — Desktop */}
               <div className='hidden lg:flex flex-col gap-3'>
                 <div className='flex items-center gap-2 mb-1'>
                   <div className='flex gap-0.5'>
@@ -220,7 +231,7 @@ const HeroSection = () => {
                 </div>
               </div>
 
-              {/* ── Stats — Mobile ── */}
+              {/* Stats — Mobile */}
               <div className='flex lg:hidden items-center gap-3'>
                 <div className='flex gap-0.5'>
                   {[...Array(5)].map((_, i) => (
@@ -229,12 +240,12 @@ const HeroSection = () => {
                     </svg>
                   ))}
                 </div>
-                <span className='text-white/60 text-xs'>50+ travellers</span>
+                <span className='text-white/60 text-xs'>750+ travellers</span>
                 <div className='w-px h-3 bg-white/20' />
-                <span className='text-white/60 text-xs'>Max 10 per group</span>
+                <span className='text-white/60 text-xs'>Max 25 per group</span>
               </div>
 
-              {/* ── Trip Cards — Desktop only ── */}
+              {/* Trip Cards — Desktop */}
               <div className='hidden lg:flex flex-col gap-3 w-[400px] flex-shrink-0 pr-2'>
                 <div className='flex gap-3'>
                   {visibleDestinations.map((dest, index) => (
@@ -279,29 +290,19 @@ const HeroSection = () => {
                         key={i}
                         onClick={() => { setCurrentSlide(i); resetAutoPlay() }}
                         className={`transition-all duration-300 rounded-full ${
-                          i === currentSlide
-                            ? 'w-5 h-1.5 bg-white'
-                            : 'w-1.5 h-1.5 bg-white/25 hover:bg-white/50'
+                          i === currentSlide ? 'w-5 h-1.5 bg-white' : 'w-1.5 h-1.5 bg-white/25 hover:bg-white/50'
                         }`}
                         aria-label={`Go to slide ${i + 1}`}
                       />
                     ))}
                   </div>
                   <div className='flex gap-2'>
-                    <button
-                      onClick={handlePrev}
-                      className='w-7 h-7 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-all duration-200'
-                      aria-label='Previous'
-                    >
+                    <button onClick={handlePrev} className='w-7 h-7 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-all duration-200' aria-label='Previous'>
                       <svg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' strokeWidth='2.5' strokeLinecap='round' strokeLinejoin='round'>
                         <path d='M15 18l-6-6 6-6' />
                       </svg>
                     </button>
-                    <button
-                      onClick={handleNext}
-                      className='w-7 h-7 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-all duration-200'
-                      aria-label='Next'
-                    >
+                    <button onClick={handleNext} className='w-7 h-7 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-all duration-200' aria-label='Next'>
                       <svg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' strokeWidth='2.5' strokeLinecap='round' strokeLinejoin='round'>
                         <path d='M9 18l6-6-6-6' />
                       </svg>
@@ -316,21 +317,14 @@ const HeroSection = () => {
 
       </div>
 
-      {/* ── Scroll Indicator ── */}
+      {/* Scroll Indicator */}
       <div
         className={`absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden lg:flex flex-col items-center gap-1.5 transition-all duration-700 ${
-          contentVisible ? 'opacity-100' : 'opacity-0'
+          isLoaded ? 'opacity-100' : 'opacity-0'
         }`}
         style={{ transitionDelay: '800ms' }}
       >
-        <ShinyText
-          text='SCROLL'
-          speed={3}
-          color='rgba(255,255,255,0.2)'
-          shineColor='rgba(255,255,255,0.6)'
-          spread={90}
-          className='text-xs tracking-[0.2em]'
-        />
+        <ShinyText text='SCROLL' speed={3} color='rgba(255,255,255,0.2)' shineColor='rgba(255,255,255,0.6)' spread={90} className='text-xs tracking-[0.2em]' />
         <div className='w-px h-6 bg-gradient-to-b from-white/80 to-transparent animate-pulse' />
       </div>
 

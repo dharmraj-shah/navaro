@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 
 interface PreloaderProps {
   onFading: () => void
@@ -9,27 +9,59 @@ interface PreloaderProps {
 export default function Preloader({ onFading, onComplete }: PreloaderProps) {
   const [phase, setPhase] = useState<'loading' | 'fading'>('loading')
   const [progress, setProgress] = useState(0)
+  const [minTimeDone, setMinTimeDone] = useState(false)
+  const [videoReady, setVideoReady] = useState(false)
 
+  // Expose videoReady setter so HeroSection can call it
   useEffect(() => {
-    const progressInterval = setInterval(() => {
+    (window as any).__preloaderVideoReady = () => setVideoReady(true)
+    return () => { delete (window as any).__preloaderVideoReady }
+  }, [])
+
+  const tryExit = useCallback(() => {
+    if (minTimeDone && videoReady && phase === 'loading') {
+      setPhase('fading')
+      onFading()
+      // Tell hero to start playing video now that preloader is exiting
+      if (typeof (window as any).__heroStartVideo === 'function') {
+        ;(window as any).__heroStartVideo()
+      }
+      setTimeout(onComplete, 650)
+    }
+  }, [minTimeDone, videoReady, phase, onFading, onComplete])
+
+  useEffect(() => { tryExit() }, [tryExit])
+
+  // Minimum display time — 1.5s
+  useEffect(() => {
+    const t = setTimeout(() => setMinTimeDone(true), 1500)
+    return () => clearTimeout(t)
+  }, [])
+
+  // Fallback — exit after 6s no matter what (video may never fire on slow connections)
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setVideoReady(true)
+      setMinTimeDone(true)
+    }, 6000)
+    return () => clearTimeout(t)
+  }, [])
+
+  // Progress bar — runs to ~90% then waits for video
+  useEffect(() => {
+    const interval = setInterval(() => {
       setProgress(prev => {
-        if (prev >= 100) { clearInterval(progressInterval); return 100 }
-        const increment = prev < 60 ? 4 : prev < 85 ? 2 : 0.8
-        return Math.min(prev + increment, 100)
+        if (prev >= 90) { clearInterval(interval); return 90 }
+        return Math.min(prev + (prev < 60 ? 3 : 1.5), 90)
       })
     }, 30)
+    return () => clearInterval(interval)
+  }, [])
 
-    const fadeTimer = setTimeout(() => {
-      setPhase('fading')
-      onFading()                          // ← page starts fading IN now
-      setTimeout(onComplete, 650)         // ← preloader unmounts after fade
-    }, 2200)
-
-    return () => {
-      clearInterval(progressInterval)
-      clearTimeout(fadeTimer)
-    }
-  }, [onFading, onComplete])
+  // When video is ready, fill bar to 100%
+  useEffect(() => {
+    if (videoReady) setProgress(100)
+  }, [videoReady])
 
   return (
     <div
@@ -55,7 +87,7 @@ export default function Preloader({ onFading, onComplete }: PreloaderProps) {
             width: `${progress}%`,
             backgroundColor: '#E76F51',
             borderRadius: '2px',
-            transition: 'width 0.08s linear',
+            transition: 'width 0.15s linear',
           }}
         />
       </div>
