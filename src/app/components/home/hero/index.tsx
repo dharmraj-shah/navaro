@@ -12,6 +12,7 @@ const HeroSection = () => {
   const { openModal } = useEnquiryModal()
   const [isLoaded, setIsLoaded] = useState(false)
   const [contentVisible, setContentVisible] = useState(false)
+  const [videoReady, setVideoReady] = useState(false)
   const [currentSlide, setCurrentSlide] = useState(0)
   const autoPlayRef = useRef<NodeJS.Timeout | null>(null)
   const totalSlides = destinations.length
@@ -34,24 +35,19 @@ const HeroSection = () => {
     window.scrollTo(0, 0)
     document.documentElement.style.scrollBehavior = ''
 
-    // Wait for preloader to finish (2200ms display + 600ms fade + small buffer)
-    const preloaderDuration = 2200
-
+    // Start video after preloader exits (2200ms display + 600ms fade)
     const videoTimer = setTimeout(() => {
       const video = videoRef.current
       if (video) {
         video.load()
         video.play().catch(() => {})
       }
-    }, preloaderDuration)
-
-    const contentTimer = setTimeout(() => setContentVisible(true), preloaderDuration + 200)
+    }, 2200)
 
     resetAutoPlay()
 
     return () => {
       clearTimeout(videoTimer)
-      clearTimeout(contentTimer)
       if (autoPlayRef.current) clearInterval(autoPlayRef.current)
     }
   }, [resetAutoPlay])
@@ -83,7 +79,7 @@ const HeroSection = () => {
         loop
         playsInline
         preload='none'
-        onCanPlay={() => setIsLoaded(true)}
+        onCanPlay={() => { setIsLoaded(true); setContentVisible(true) }}
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
           isLoaded ? 'opacity-100' : 'opacity-0'
         }`}
@@ -108,7 +104,7 @@ const HeroSection = () => {
             {/* Tag */}
             <div
               className={`flex items-center justify-center gap-3 mb-6 transition-all duration-700 ease-out ${
-                contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                videoReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
               }`}
               style={{ transitionDelay: '0ms' }}
             >
@@ -122,7 +118,7 @@ const HeroSection = () => {
             {/* Headline */}
             <div
               className={`transition-all duration-700 ease-out ${
-                contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                videoReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
               }`}
               style={{ transitionDelay: '150ms' }}
             >
@@ -136,7 +132,7 @@ const HeroSection = () => {
             {/* Subheading */}
             <div
               className={`transition-all duration-700 ease-out ${
-                contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                videoReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
               }`}
               style={{ transitionDelay: '250ms' }}
             >
@@ -148,7 +144,7 @@ const HeroSection = () => {
             {/* CTAs */}
             <div
               className={`flex flex-wrap items-center justify-center gap-4 transition-all duration-700 ease-out ${
-                contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                videoReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
               }`}
               style={{ transitionDelay: '350ms' }}
             >
@@ -183,7 +179,7 @@ const HeroSection = () => {
         {/* ── Bottom Row — Stats left, Cards right ── */}
         <div
           className={`transition-all duration-700 ease-out ${
-            contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            videoReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
           style={{ transitionDelay: '500ms' }}
         >
@@ -319,7 +315,7 @@ const HeroSection = () => {
       {/* ── Scroll Indicator ── */}
       <div
         className={`absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden lg:flex flex-col items-center gap-1.5 transition-all duration-700 ${
-          contentVisible ? 'opacity-100' : 'opacity-0'
+          videoReady ? 'opacity-100' : 'opacity-0'
         }`}
         style={{ transitionDelay: '800ms' }}
       >
